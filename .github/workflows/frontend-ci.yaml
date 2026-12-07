@@ -1,7 +1,12 @@
 
 name: Frontend Continuous Integration
 
+
 on:
+  push:
+    branches:
+      - main-from-fork
+
   pull_request:
     branches:
       - main
@@ -10,6 +15,7 @@ on:
       - '.github/workflows/frontend-ci.yaml'
 
   workflow_dispatch:
+
 
 jobs:
 
