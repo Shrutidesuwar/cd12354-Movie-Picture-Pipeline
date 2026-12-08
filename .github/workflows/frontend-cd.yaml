@@ -1,4 +1,5 @@
 name: Frontend Continuous Deployment
+# Re-run deployment after ECR repository secrets were configured
 
 on:
   push:
