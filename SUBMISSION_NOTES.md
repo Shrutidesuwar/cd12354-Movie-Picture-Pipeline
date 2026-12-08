@@ -29,4 +29,4 @@ An Udacity/AWS lab administrator must review the organization-level SCP restrict
 
 ## Evidence
 
-See the repository's [GitHub Actions runs](../../actions) for the workflow history. Keep this note with the submission if the lab environment prevents the final EKS rollout; do not present an unavailable service endpoint as a working application URL.
+See the repository's [GitHub Actions runs](https://github.com/Shrutidesuwar/cd12354-Movie-Picture-Pipeline/actions) for the workflow history. Keep this note with the submission if the lab environment prevents the final EKS rollout; do not present an unavailable service endpoint as a working application URL.
