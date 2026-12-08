@@ -3,6 +3,9 @@ name: Frontend Continuous Deployment
 on:
   push:
     branches: [main]
+    paths:
+      - 'starter/frontend/**'
+      - '.github/workflows/frontend-cd.yaml'
   workflow_dispatch:
 
 permissions:
@@ -51,20 +54,8 @@ jobs:
     name: Build and Push Frontend Image
     runs-on: ubuntu-latest
     needs: [lint, test]
-    env:
-      REACT_APP_MOVIE_API_URL: ${{ secrets.REACT_APP_MOVIE_API_URL }}
     steps:
       - uses: actions/checkout@v4
-      - name: Validate frontend API URL
-        run: |
-          test -n "$REACT_APP_MOVIE_API_URL" || {
-            echo "Set the repository Actions secret REACT_APP_MOVIE_API_URL to the backend LoadBalancer URL."
-            exit 1
-          }
-          case "$REACT_APP_MOVIE_API_URL" in
-            http://*|https://*) ;;
-            *) echo "REACT_APP_MOVIE_API_URL must start with http:// or https://"; exit 1 ;;
-          esac
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -76,7 +67,7 @@ jobs:
         working-directory: starter/frontend
         run: |
           docker build \
-            --build-arg REACT_APP_MOVIE_API_URL="$REACT_APP_MOVIE_API_URL" \
+            --build-arg REACT_APP_MOVIE_API_URL=/api \
             --tag "$ECR_REGISTRY/$ECR_REPOSITORY:$GITHUB_SHA" \
             --tag "$ECR_REGISTRY/$ECR_REPOSITORY:latest" .
       - name: Push frontend Docker image to ECR
@@ -103,8 +94,8 @@ jobs:
         run: kubectl set image deployment/frontend frontend="$ECR_REGISTRY/$ECR_REPOSITORY:$GITHUB_SHA"
       - name: Wait for healthy frontend deployment
         run: kubectl rollout status deployment/frontend --timeout=300s
-      - name: Verify frontend service endpoint
+      - name: Verify frontend and backend services
         run: |
           kubectl get deployment frontend
           kubectl get pods -l app=frontend -o wide
-          kubectl get service frontend
+          kubectl get service frontend backend
