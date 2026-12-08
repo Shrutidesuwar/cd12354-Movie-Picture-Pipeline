@@ -407,10 +407,6 @@ kustomize edit set image backend=<ECR_REPO_URL>:<NEW_TAG_HERE>
 kustomize build | kubectl apply -f -
 ```
 
-## Submission status
-
-See [SUBMISSION_NOTES.md](SUBMISSION_NOTES.md) for the implemented workflows, validation evidence, and the AWS lab organization-policy restriction that prevented the EKS worker node from joining the cluster.
-
 ## License
 
 [License](LICENSE.md)
