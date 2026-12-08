@@ -120,3 +120,10 @@ jobs:
         run: kubectl set image deployment/frontend frontend="$ECR_REGISTRY/$ECR_REPOSITORY:$GITHUB_SHA"
       - name: Wait for frontend rollout
         run: kubectl rollout status deployment/frontend --timeout=300s
+      - name: Diagnose frontend pods
+        if: always()
+        run: |
+          kubectl get pods -o wide
+          kubectl get replicasets
+          kubectl describe deployment frontend
+          kubectl get events --sort-by=.lastTimestamp | tail -30
